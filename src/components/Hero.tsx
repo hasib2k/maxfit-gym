@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
 import { Icon } from "./icons";
 import { E, LogoMark, useMedia, useReduced } from "./parts";
@@ -75,6 +75,14 @@ export function Hero() {
   // phones: start the card higher so it sits just under the headline
   const narrow = useMedia("(max-width: 767px)");
   const [ch, setCh] = useState(-1);
+  // keep the active chapter pill centred in the (scrollable) pill bar on small screens
+  const pillBar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = pillBar.current;
+    const btn = el?.querySelectorAll("button")[Math.max(0, ch)] as HTMLElement | undefined;
+    if (!el || !btn) return;
+    el.scrollTo({ left: btn.offsetLeft - (el.clientWidth - btn.offsetWidth) / 2, behavior: "smooth" });
+  }, [ch]);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const sp = useSpring(p, { stiffness: 140, damping: 30, mass: 0.4 });
   useMotionValueEvent(p, "change", (x) => {
@@ -152,7 +160,7 @@ export function Hero() {
         {/* chapter pill bar + skip */}
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1, duration: 0.8, ease: E }}
           className="absolute inset-x-0 bottom-5 z-30 flex items-center justify-center gap-2 px-3">
-          <div className="relative flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-white/10 bg-[#141414]/85 p-1.5 backdrop-blur-md [scrollbar-width:none]">
+          <div ref={pillBar} className="relative flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-white/10 bg-[#141414]/85 p-1.5 backdrop-blur-md [scrollbar-width:none]">
             {CH.map((c, i) => (
               <button key={c} type="button" onClick={() => jump(i)}
                 className={`relative shrink-0 rounded-full px-3.5 py-2 text-[12.5px] font-semibold transition-colors md:px-4 ${ch === i ? "text-black" : "text-white/55 hover:text-white"}`}>
