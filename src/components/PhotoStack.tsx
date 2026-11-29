@@ -9,6 +9,12 @@ import { E, LogoMark, pad } from "./parts";
 export const INTRO_PHOTO = { src: "/gym/front-pose.jpg", pos: "50% 30%" };
 export const HERO_BG = "/gym/cardio-neon.jpg";
 
+/* The two photo cards that fan out from behind the intro card. */
+export const FAN = [
+  { src: "/gym/dumbbell-room.jpg", pos: "45% 50%", chip: "Free-weight room with cable crossover", icon: "dumbbell" },
+  { src: "/gym/cardio-neon.jpg", pos: "40% 50%", chip: "Treadmills & spin bikes under neon", icon: "heart" },
+] as const;
+
 /* One card per hero chapter, all real photos from the gym. */
 export const STACK = [
   { word: "Strength", src: "/gym/shua-row.jpg", pos: "40% 50%", chip: "Plate-loaded SHUA machines", icon: "dumbbell" },
@@ -127,7 +133,7 @@ function PhotoCard({ c, i, on }: { c: (typeof STACK)[number]; i: number; on: boo
   );
 }
 
-function IntroCard() {
+export function IntroCard() {
   return (
     <div className="absolute inset-0 overflow-hidden bg-black">
       {/* eslint-disable-next-line @next/next/no-img-element */}
